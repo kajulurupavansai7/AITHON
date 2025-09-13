@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Campus AI Assistant</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f0f4f8;
+    margin: 0;
+    padding: 0;
+  }
+  header {
+    background: #004080;
+    color: white;
+    padding: 1rem;
+    text-align: center;
+    font-size: 1.5rem;
+  }
+  .container {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 0 20px;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-bottom: 20px;
+  }
+  .card {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    transition: transform 0.2s, background 0.2s;
+  }
+  .card:hover {
+    transform: scale(1.05);
+    background: #eef3ff;
+  }
+  .chat-widget {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+  .messages {
+    max-height: 350px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    padding: 10px;
+    border-radius: 10px;
+    background: #fafafa;
+  }
+  .message {
+    margin: 8px 0;
+    padding: 10px;
+    border-radius: 8px;
+    max-width: 80%;
+    word-wrap: break-word;
+    animation: fadeIn 0.3s ease-in-out;
+  }
+  .user {
+    background: #004080;
+    color: white;
+    margin-left: auto;
+  }
+  .bot {
+    background: #e0e7ff;
+    color: #333;
+    margin-right: auto;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px);}
+    to { opacity: 1; transform: translateY(0);}
+  }
+  .input-box {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+  }
+  .input-box input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+  }
+  .input-box button {
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: none;
+    background: #004080;
+    color: white;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .input-box button:hover {
+    background: #0066cc;
+  }
+</style>
+</head>
+<body>
+
+<header>Campus AI Assistant</header>
+
+<div class="container">
+  <div class="cards">
+    <div class="card" onclick="sendQuickMessage('What are today’s classes?')">📅 Today’s Classes</div>
+    <div class="card" onclick="sendQuickMessage('What are dining timings?')">🍴 Dining Timings</div>
+    <div class="card" onclick="sendQuickMessage('Library hours?')">📚 Library Hours</div>
+    <div class="card" onclick="sendQuickMessage('Upcoming events?')">🎉 Upcoming Events</div>
+  </div>
+
+  <div class="chat-widget">
+    <div class="messages" id="chatMessages">
+      <div class="message bot">Hello! I am your Campus AI Assistant. How can I help you today?</div>
+    </div>
+    <div class="input-box">
+      <input type="text" id="chatInput" placeholder="Ask me about classes, dining, library, events...">
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const chatBox = document.getElementById('chatMessages');
+
+  function scrollChat() {
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+
+  function sendQuickMessage(msg) {
+    document.getElementById('chatInput').value = msg;
+    sendMessage();
+  }
+
+  function sendMessage() {
+    const input = document.getElementById('chatInput');
+    const msg = input.value.trim();
+    if (!msg) return;
+
+    // User message
+    const userDiv = document.createElement('div');
+    userDiv.className = 'message user';
+    userDiv.innerText = msg;
+    chatBox.appendChild(userDiv);
+
+    // Bot reply
+    const botDiv = document.createElement('div');
+    botDiv.className = 'message bot';
+    botDiv.innerText = getBotReply(msg);
+    chatBox.appendChild(botDiv);
+
+    scrollChat();
+    input.value = '';
+  }
+
+  function getBotReply(message) {
+    const msg = message.toLowerCase();
+    if (msg.includes('library')) return "📚 The library is open from 8 AM to 9 PM.";
+    if (msg.includes('dining')) return "🍴 Dining hall timings: Breakfast 7–9, Lunch 12–2, Dinner 7–9.";
+    if (msg.includes('class')) return "📅 Today’s classes start at 9 AM and end at 5 PM.";
+    if (msg.includes('event')) return "🎉 There is a cultural event at 5 PM today in the auditorium.";
+    if (msg.includes('hello') || msg.includes('hi')) return "Hello! How can I assist you with campus info?";
+    return "(Simulated) I am not sure about that. Try asking about library, dining, classes, or events.";
+  }
+</script>
+
+</body>
+</html>
